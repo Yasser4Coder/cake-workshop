@@ -14,7 +14,7 @@ export default function Home() {
           </h1>
 
           <p className="home_description">
-            Join hands-on cake workshops—from buttercream basics to wedding cakes. 
+            Join hands-on cake workshops and learn new skills. 
             New sessions open every month. Reserve your spot and start creating.
           </p>
 
