@@ -24,6 +24,18 @@ React version of the responsive Cake website (same design and behavior).
 3. Open **http://localhost:5173** for the site. Registration form and admin (`/admin/login`, `/admin`) use the backend via the Vite proxy (`/api` → `http://localhost:3001`).
 4. For **production**, set `VITE_API_URL` to your backend URL (e.g. `https://api.yoursite.com`) before building.
 
+### Deploy on Render (fix /admin and other routes)
+
+The app uses client-side routing (React Router). So that **direct** visits to e.g. `https://cake-workshop.onrender.com/admin` work (and don’t show “Not Found”), add a **Rewrite** in Render:
+
+1. **Render Dashboard** → your **Static Site** (cake-workshop) → **Redirects/Rewrites**.
+2. **Add Rule**:
+   - **Source Path:** `/*`
+   - **Destination Path:** `/index.html`
+   - **Action:** **Rewrite** (not Redirect)
+
+Save. After that, any path like `/admin` or `/admin/login` will serve `index.html` and React Router will handle the route. Use **Rewrite** so the URL stays `/admin` and the app loads correctly.
+
 ## Stack
 
 - React 19 + Vite 7
